@@ -1,0 +1,65 @@
+version: 2
+
+sources:
+  - name: raw
+    database: SALESFORCEFLOW_DB
+    schema: RAW
+    description: "Raw Salesforce data extracted via Python"
+    tables:
+      - name: SF_ACCOUNTS
+        description: "Raw Salesforce Account records"
+        columns:
+          - name: SF_ID
+            description: "Salesforce unique record ID"
+          - name: NAME
+            description: "Account name"
+          - name: INDUSTRY
+            description: "Account industry"
+          - name: ANNUAL_REVENUE
+            description: "Annual revenue in USD"
+
+      - name: SF_CONTACTS
+        description: "Raw Salesforce Contact records"
+        columns:
+          - name: SF_ID
+            description: "Salesforce unique record ID"
+          - name: ACCOUNT_ID
+            description: "Foreign key to SF_ACCOUNTS"
+          - name: EMAIL
+            description: "Contact email address"
+
+      - name: SF_OPPORTUNITIES
+        description: "Raw Salesforce Opportunity records"
+        columns:
+          - name: SF_ID
+            description: "Salesforce unique record ID"
+          - name: ACCOUNT_ID
+            description: "Foreign key to SF_ACCOUNTS"
+          - name: STAGE_NAME
+            description: "Current opportunity stage"
+          - name: AMOUNT
+            description: "Deal value in USD"
+
+      - name: SF_CASES
+        description: "Raw Salesforce Case records"
+        columns:
+          - name: SF_ID
+            description: "Salesforce unique record ID"
+          - name: ACCOUNT_ID
+            description: "Foreign key to SF_ACCOUNTS"
+          - name: STATUS
+            description: "Case status"
+          - name: PRIORITY
+            description: "Case priority level"
+
+      - name: SF_LEADS
+        description: "Raw Salesforce Lead records"
+        columns:
+          - name: SF_ID
+            description: "Salesforce unique record ID"
+          - name: EMAIL
+            description: "Lead email address"
+          - name: STATUS
+            description: "Lead status"
+          - name: IS_CONVERTED
+            description: "Whether lead was converted"
