@@ -18,6 +18,7 @@ contacts AS (
     SELECT * FROM {{ ref('stg_contacts') }}
 ),
 
+
 account_opps AS (
     SELECT
         account_id,
@@ -29,7 +30,9 @@ account_opps AS (
                                         AS won_deals,
         COUNT(CASE WHEN deal_status = 'Open' THEN 1 END)
                                         AS open_deals
-    FROM opportunities
+  FROM opportunities o
+LEFT JOIN accounts a
+    ON o.account_id = a.account_id
     GROUP BY account_id
 ),
 
